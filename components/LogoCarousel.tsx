@@ -1,40 +1,12 @@
-import {
-  Bike,
-  CakeSlice,
-  Car,
-  Globe,
-  Megaphone,
-  MessageCircle,
-  Sparkles,
-  Wrench,
-} from 'lucide-react';
+import Image from 'next/image';
 
 type CarouselLogoItem = {
   id: string;
   name: string;
   tag: string;
-  iconKey:
-    | 'cakeSlice'
-    | 'bike'
-    | 'car'
-    | 'wrench'
-    | 'megaphone'
-    | 'globe'
-    | 'messageCircle'
-    | 'sparkles';
+  image?: string;
   badgeClass: string;
   tagColorClass: string;
-};
-
-const ICON_MAP = {
-  cakeSlice: CakeSlice,
-  bike: Bike,
-  car: Car,
-  wrench: Wrench,
-  megaphone: Megaphone,
-  globe: Globe,
-  messageCircle: MessageCircle,
-  sparkles: Sparkles,
 };
 
 const CAROUSEL_ITEMS: CarouselLogoItem[] = [
@@ -42,7 +14,7 @@ const CAROUSEL_ITEMS: CarouselLogoItem[] = [
     id: 'ok-bakery',
     name: 'OK Bakery',
     tag: 'E-Commerce Client',
-    iconKey: 'cakeSlice',
+    image: '/images/previews/ok-bakery-full.jpg',
     badgeClass: 'border-rose-200 bg-rose-50 text-rose-600',
     tagColorClass: 'text-rose-600',
   },
@@ -50,7 +22,7 @@ const CAROUSEL_ITEMS: CarouselLogoItem[] = [
     id: 'goyal-motors',
     name: 'Goyal Motors',
     tag: 'Automotive Client',
-    iconKey: 'bike',
+    image: '/images/previews/goyal-motors-full.jpg',
     badgeClass: 'border-indigo-200 bg-indigo-50 text-indigo-600',
     tagColorClass: 'text-indigo-600',
   },
@@ -58,49 +30,57 @@ const CAROUSEL_ITEMS: CarouselLogoItem[] = [
     id: 'gogobee-travels',
     name: 'GoGoBee Travels',
     tag: 'Travel Client',
-    iconKey: 'car',
+    image: '/images/previews/gogobee-travels-full.jpg',
     badgeClass: 'border-amber-200 bg-amber-50 text-amber-700',
     tagColorClass: 'text-amber-700',
   },
   {
-    id: 'repairhubs-pro',
-    name: 'RepairHubs-Pro',
-    tag: 'Custom SaaS',
-    iconKey: 'wrench',
-    badgeClass: 'border-violet-200 bg-violet-50 text-violet-600',
-    tagColorClass: 'text-violet-600',
+    id: 'vision-consultancy',
+    name: 'Vision Consultancy',
+    tag: 'Consulting Client',
+    image: '/images/previews/vision-consultancy-full.jpg',
+    badgeClass: 'border-blue-200 bg-blue-50 text-blue-600',
+    tagColorClass: 'text-blue-600',
   },
   {
-    id: 'google-ads',
-    name: 'Google Ads',
-    tag: 'Platform',
-    iconKey: 'megaphone',
-    badgeClass: 'border-blue-200 bg-blue-50 text-[#2563EB]',
-    tagColorClass: 'text-[#2563EB]',
+    id: 'aadi-shakti',
+    name: 'Aadi Shakti Travels',
+    tag: 'Tour & Travel',
+    image: '/images/previews/aadi-shakti-tour-travels-full.jpg',
+    badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-600',
+    tagColorClass: 'text-emerald-600',
   },
   {
-    id: 'meta-ads',
-    name: 'Meta Business',
-    tag: 'Platform',
-    iconKey: 'sparkles',
+    id: 'narayana-tours',
+    name: 'Narayana Tours',
+    tag: 'Travel & Mobility',
+    image: '/images/previews/narayana-tours-travels-full.jpg',
+    badgeClass: 'border-purple-200 bg-purple-50 text-purple-600',
+    tagColorClass: 'text-purple-600',
+  },
+  {
+    id: 'mandal-computer',
+    name: 'Mandal Computer',
+    tag: 'Electronics & Repairs',
+    image: '/images/previews/mandal-computer-electronics-full.jpg',
     badgeClass: 'border-sky-200 bg-sky-50 text-sky-600',
     tagColorClass: 'text-sky-600',
   },
   {
-    id: 'nextjs',
-    name: 'Next.js Web',
-    tag: 'Stack',
-    iconKey: 'globe',
-    badgeClass: 'border-slate-300 bg-slate-100 text-[#111827]',
-    tagColorClass: 'text-slate-600',
+    id: 'shri-ganesh-art',
+    name: 'Shri Ganesh Art Gallery',
+    tag: 'Retail & Art',
+    image: '/images/previews/shri-ganesh-art-gallery-full.jpg',
+    badgeClass: 'border-amber-200 bg-amber-50 text-amber-600',
+    tagColorClass: 'text-amber-600',
   },
   {
-    id: 'whatsapp',
-    name: 'WhatsApp Business',
-    tag: 'Integration',
-    iconKey: 'messageCircle',
-    badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-600',
-    tagColorClass: 'text-emerald-600',
+    id: 'vikkionway',
+    name: 'Vikkionway',
+    tag: 'Digital Platform',
+    image: '/images/previews/vikkionway-full.jpg',
+    badgeClass: 'border-indigo-200 bg-indigo-50 text-indigo-600',
+    tagColorClass: 'text-indigo-600',
   },
 ];
 
@@ -108,20 +88,25 @@ function LogoTrack({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <div
       aria-hidden={duplicate || undefined}
-      className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
+      className="flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8"
     >
       {CAROUSEL_ITEMS.map((item) => {
-        const Icon = ICON_MAP[item.iconKey];
         return (
           <div
             key={`${duplicate ? 'dup' : 'main'}-${item.id}`}
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 select-none"
+            className="flex items-center gap-3 whitespace-nowrap shrink-0 select-none rounded-2xl border border-[#E5E7EB] bg-white px-4 py-2.5 shadow-sm transition-all hover:border-[#2563EB]/40 hover:shadow-md"
           >
-            <span
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${item.badgeClass}`}
-            >
-              <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
-            </span>
+            {item.image ? (
+              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#E5E7EB] bg-slate-50">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  className="object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            ) : null}
             <span className="flex flex-col leading-tight">
               <span className="font-display text-sm font-semibold tracking-[-0.015em] text-[#111827] sm:text-[15px]">
                 {item.name}
@@ -163,3 +148,4 @@ export default function LogoCarousel() {
     </section>
   );
 }
+
