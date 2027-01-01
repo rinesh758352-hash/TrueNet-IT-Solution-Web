@@ -12,7 +12,7 @@ const QUICK_LINKS = [
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = 2026;
 
   return (
     <footer className="border-t border-[#E5E7EB] bg-white pt-16 pb-10 lg:pt-20">

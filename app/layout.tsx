@@ -62,6 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakartaSans.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
     >
       <body
         className="bg-white text-[#111827] antialiased selection:bg-[#DBEAFE] selection:text-[#111827]"
