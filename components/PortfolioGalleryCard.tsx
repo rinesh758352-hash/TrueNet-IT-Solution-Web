@@ -302,7 +302,7 @@ function PortfolioGalleryCardComponent({
                 <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#2563EB] sm:text-lg">
                   {project.title}
                 </h3>
-                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#94A3B8] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
+                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#64748B] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" aria-hidden="true" />
               </div>
 
               {project.description && (

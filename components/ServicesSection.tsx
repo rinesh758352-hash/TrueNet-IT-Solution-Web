@@ -52,7 +52,7 @@ export default function ServicesSection({
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
             Capabilities Built for Digital Growth.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#475569]">
             Four core verticals working together—from websites, mobile apps, and
             custom software to performance-driven marketing and branding.
           </p>

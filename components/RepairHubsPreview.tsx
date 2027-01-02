@@ -136,7 +136,7 @@ export default function RepairHubsPreview() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Filter devices..."
               aria-label="Filter repair preview devices"
-              className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white pr-3 pl-8 text-xs text-[#111827] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-white pr-3 pl-8 text-xs text-[#111827] placeholder:text-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
             />
           </div>
         </div>

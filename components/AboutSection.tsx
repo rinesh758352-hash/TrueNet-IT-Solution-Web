@@ -16,7 +16,7 @@ export default function AboutSection() {
           <h2 className="font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
             Clarity, Craft, and Accountable Delivery.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.7] text-[#64748B]">
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.7] text-[#475569]">
             TrueNet IT Solutions partners with business owners and marketing
             teams who value thoughtful design, clean engineering, and direct
             communication over inflated agency promises.
@@ -31,6 +31,8 @@ export default function AboutSection() {
                 src="/images/truenet_team_studio_1798713291432.jpg"
                 alt="TrueNet IT Solutions design and development team reviewing a website wireframe and sketching layouts in natural daylight"
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 referrerPolicy="no-referrer"
                 className="object-cover object-center"
@@ -63,7 +65,7 @@ export default function AboutSection() {
                     <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#2563EB] sm:text-2xl">
                       {strength.title}
                     </h3>
-                    <p className="mt-2.5 max-w-xl text-sm leading-[1.7] text-[#64748B] sm:text-[15px]">
+                    <p className="mt-2.5 max-w-xl text-sm leading-[1.7] text-[#475569] sm:text-[15px]">
                       {strength.description}
                     </p>
                   </div>

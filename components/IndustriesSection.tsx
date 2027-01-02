@@ -32,7 +32,7 @@ export default function IndustriesSection() {
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
             Digital Expertise Across Real-World Sectors.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#475569]">
             We tailor user journeys, design tone, and marketing channels to
             the way customers actually research and buy inside each industry.
           </p>

@@ -130,7 +130,7 @@ export default function ContactSection({
           <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.06] tracking-[-0.032em] text-[#111827]">
             Let&apos;s Build Something Great Together.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.7] text-[#64748B]">
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.7] text-[#475569]">
             Tell us about your website, campaign, or brand goals. Share a few
             details below or start an instant conversation on WhatsApp.
           </p>
@@ -148,7 +148,7 @@ export default function ContactSection({
                   <Mail className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-[#64748B]">Email</p>
+                  <p className="text-xs text-[#475569]">Email</p>
                   <p className="font-medium">{SITE_CONFIG.email}</p>
                 </div>
               </a>
@@ -161,7 +161,7 @@ export default function ContactSection({
                   <MessageCircle className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-[#64748B]">Phone / WhatsApp</p>
+                  <p className="text-xs text-[#475569]">Phone / WhatsApp</p>
                   <p className="font-medium tabular-nums">
                     {SITE_CONFIG.whatsappFormatted}
                   </p>
@@ -173,7 +173,7 @@ export default function ContactSection({
                   <Globe className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs text-[#64748B]">Website</p>
+                  <p className="text-xs text-[#475569]">Website</p>
                   <p className="font-medium">{SITE_CONFIG.website}</p>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function ContactSection({
                         onChange={(e) => handleChange('name', e.target.value)}
                         placeholder="Your full name"
                         aria-invalid={Boolean(fieldErrors.name)}
-                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#94A3B8] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
+                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#64748B] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
                           fieldErrors.name
                             ? 'border-red-500'
                             : 'border-[#E5E7EB] focus:border-[#2563EB]'
@@ -328,7 +328,7 @@ export default function ContactSection({
                         onChange={(e) => handleChange('phone', e.target.value)}
                         placeholder="+91 98765 43210"
                         aria-invalid={Boolean(fieldErrors.phone)}
-                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#94A3B8] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
+                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#64748B] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
                           fieldErrors.phone
                             ? 'border-red-500'
                             : 'border-[#E5E7EB] focus:border-[#2563EB]'
@@ -360,7 +360,7 @@ export default function ContactSection({
                         onChange={(e) => handleChange('email', e.target.value)}
                         placeholder="you@company.com"
                         aria-invalid={Boolean(fieldErrors.email)}
-                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#94A3B8] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
+                        className={`mt-2 block min-h-[46px] w-full rounded-xl border bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#64748B] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
                           fieldErrors.email
                             ? 'border-red-500'
                             : 'border-[#E5E7EB] focus:border-[#2563EB]'
@@ -390,7 +390,7 @@ export default function ContactSection({
                           handleChange('businessName', e.target.value)
                         }
                         placeholder="Your brand or company"
-                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-[#E5E7EB] bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#94A3B8] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-[#E5E7EB] bg-[#F5F7FA]/60 px-4 py-2.5 text-sm text-[#111827] placeholder:text-[#64748B] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25"
                       />
                     </div>
                   </div>
@@ -437,7 +437,7 @@ export default function ContactSection({
                       onChange={(e) => handleChange('details', e.target.value)}
                       placeholder="Share your goals, timeline, or links you would like us to review."
                       aria-invalid={Boolean(fieldErrors.details)}
-                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#F5F7FA]/60 px-4 py-3 text-sm leading-[1.6] text-[#111827] placeholder:text-[#94A3B8] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
+                      className={`mt-2 block w-full resize-y rounded-xl border bg-[#F5F7FA]/60 px-4 py-3 text-sm leading-[1.6] text-[#111827] placeholder:text-[#64748B] transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 ${
                         fieldErrors.details
                           ? 'border-red-500'
                           : 'border-[#E5E7EB] focus:border-[#2563EB]'

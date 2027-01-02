@@ -111,7 +111,7 @@ export default function ProcessSection() {
                 </p>
               </div>
               <div className="border-t border-[#E5E7EB] pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                <p className="text-xs font-semibold text-[#64748B]">
+                <p className="text-xs font-semibold text-[#475569]">
                   Key Outputs
                 </p>
                 <ul className="mt-3 space-y-2.5">

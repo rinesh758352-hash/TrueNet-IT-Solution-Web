@@ -21,12 +21,24 @@ import {
   type PortfolioCategoryId,
   type WorkProject,
 } from '@/lib/our-work-data';
+import dynamic from 'next/dynamic';
 import WorkProjectCard from '@/components/WorkProjectCard';
 import PortfolioGalleryCard from '@/components/PortfolioGalleryCard';
-import {
-  PortfolioImageModal,
-  PortfolioVideoModal,
-} from '@/components/PortfolioMediaModals';
+
+const PortfolioVideoModal = dynamic(
+  () =>
+    import('@/components/PortfolioMediaModals').then(
+      (mod) => mod.PortfolioVideoModal
+    ),
+  { ssr: false }
+);
+const PortfolioImageModal = dynamic(
+  () =>
+    import('@/components/PortfolioMediaModals').then(
+      (mod) => mod.PortfolioImageModal
+    ),
+  { ssr: false }
+);
 
 const CATEGORY_ICONS: Record<PortfolioCategoryId, React.ComponentType<{ className?: string }>> = {
   all: LayoutGrid,
@@ -268,12 +280,12 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
             className="font-display text-[clamp(2.25rem,4.6vw,3.65rem)] font-bold leading-[1.04] tracking-[-0.036em] text-[#111827]"
           >
             Our Work
-            <span className="mt-2.5 block text-[clamp(1.25rem,2.4vw,1.95rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[#64748B]">
+            <span className="mt-2.5 block text-[clamp(1.25rem,2.4vw,1.95rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[#475569]">
               Turning Ideas Into Powerful Digital Experiences.
             </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.7] text-[#64748B] sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.7] text-[#475569] sm:text-base">
             From stunning websites and engaging reels to creative branding and
             digital marketing campaigns, explore the work we create to help
             businesses grow.
@@ -325,7 +337,7 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
                       isSelected
                         ? 'text-white'
                         : isEmpty
-                          ? 'text-[#94A3B8] hover:bg-white/75 hover:text-[#334155]'
+                          ? 'text-[#475569] hover:bg-white/75 hover:text-[#0F172A]'
                           : 'text-[#475569] hover:bg-white/90 hover:text-[#0F172A]'
                     }`}
                   >
@@ -345,7 +357,7 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
                         isSelected
                           ? 'text-white'
                           : isEmpty
-                            ? 'text-[#CBD5E1] group-hover/tab:text-[#2563EB]'
+                            ? 'text-[#64748B] group-hover/tab:text-[#2563EB]'
                             : 'text-[#64748B] group-hover/tab:text-[#2563EB]'
                       }`}
                     />
@@ -357,7 +369,7 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
                         isSelected
                           ? 'bg-white/22 text-white'
                           : isEmpty
-                            ? 'bg-[#E2E8F0]/60 text-[#94A3B8]'
+                            ? 'bg-[#E2E8F0] text-[#475569]'
                             : 'bg-white text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.06)] ring-1 ring-[#E2E8F0]/80'
                       }`}
                     >
@@ -467,15 +479,19 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
         </div>
       </div>
 
-      {/* Video & Image Lightbox Modals */}
-      <PortfolioVideoModal
-        project={activeVideo}
-        onClose={() => setActiveVideo(null)}
-      />
-      <PortfolioImageModal
-        project={activeImage}
-        onClose={() => setActiveImage(null)}
-      />
+      {/* Video & Image Lightbox Modals (loaded lazily on demand) */}
+      {activeVideo && (
+        <PortfolioVideoModal
+          project={activeVideo}
+          onClose={() => setActiveVideo(null)}
+        />
+      )}
+      {activeImage && (
+        <PortfolioImageModal
+          project={activeImage}
+          onClose={() => setActiveImage(null)}
+        />
+      )}
     </section>
   );
 }

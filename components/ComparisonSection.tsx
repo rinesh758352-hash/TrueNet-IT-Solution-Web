@@ -113,7 +113,7 @@ export default function ComparisonSection() {
                   >
                     <span
                       className={`font-mono text-[11px] tabular-nums transition-colors duration-200 ${
-                        isHovered ? 'text-[#2563EB]' : 'text-[#94A3B8]'
+                        isHovered ? 'text-[#2563EB]' : 'text-[#64748B]'
                       }`}
                     >
                       {row.index}
@@ -199,7 +199,7 @@ export default function ComparisonSection() {
                     {row.label}
                   </h3>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">
                   Compare
                 </span>
               </div>

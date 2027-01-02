@@ -1,13 +1,63 @@
 'use client';
 
-import { useRef } from 'react';
-import HeroSculpture3D from './HeroSculpture3D';
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import HeroSculptureFallback from './HeroSculptureFallback';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-data';
 
+const HeroSculpture3D = dynamic(() => import('./HeroSculpture3D'), {
+  ssr: false,
+  loading: () => <HeroSculptureFallback />,
+});
+
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [enable3D, setEnable3D] = useState(false);
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (motionQuery.matches || connection?.saveData) {
+      return;
+    }
+
+    const isMobileViewport = window.innerWidth < 768;
+    let activated = false;
+    const activate = () => {
+      if (activated) return;
+      activated = true;
+      setEnable3D(true);
+    };
+
+    if (isMobileViewport) {
+      // On mobile, defer heavy WebGL bundle until first interaction to protect TBT & Speed Index
+      const opts: AddEventListenerOptions = { passive: true, once: true };
+      window.addEventListener('pointerdown', activate, opts);
+      window.addEventListener('touchstart', activate, opts);
+      window.addEventListener('scroll', activate, opts);
+      return () => {
+        window.removeEventListener('pointerdown', activate);
+        window.removeEventListener('touchstart', activate);
+        window.removeEventListener('scroll', activate);
+      };
+    }
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(activate, { timeout: 1400 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(activate, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -132,7 +182,7 @@ export default function HeroSection() {
               className="relative mx-auto aspect-square w-full max-w-[520px]"
             >
               {/* Primary Soft 3D frosted glass & cobalt prism sculpture */}
-              <HeroSculpture3D />
+              {enable3D ? <HeroSculpture3D /> : <HeroSculptureFallback />}
 
               {/* Subtle floating glass prism plane - top left */}
               <motion.div

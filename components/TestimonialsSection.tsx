@@ -57,7 +57,7 @@ export default function TestimonialsSection() {
                   </span>
                 </div>
 
-                <p className="mt-6 text-sm leading-[1.7] text-[#64748B]">
+                <p className="mt-6 text-sm leading-[1.7] text-[#475569]">
                   {slot.prompt}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
                 <p className="text-sm font-semibold text-[#111827]">
                   {slot.projectTag}
                 </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">
+                <p className="mt-0.5 text-xs text-[#475569]">
                   Client review pending publication
                 </p>
               </div>

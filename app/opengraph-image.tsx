@@ -49,7 +49,6 @@ export default async function OpenGraphImage() {
           }}
         >
           {logoSrc ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={logoSrc}
               alt="TrueNet IT Solutions logo"

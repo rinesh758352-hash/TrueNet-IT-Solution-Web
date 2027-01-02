@@ -243,13 +243,13 @@ export default function Footer() {
                 End-to-End Digital Capabilities
               </h3>
             </div>
-            <a
+            <Link
               href="/#services"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#64748B] transition-colors hover:text-[#2563EB]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] transition-colors hover:text-[#2563EB]"
             >
               View all capabilities
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
@@ -268,12 +268,12 @@ export default function Footer() {
                   <ul className="space-y-2 border-l border-[#E5E7EB] pl-3.5 text-sm text-[#64748B]">
                     {category.items.map((item) => (
                       <li key={item}>
-                        <a
+                        <Link
                           href="/#services"
                           className="transition-colors duration-200 hover:text-[#111827]"
                         >
                           {item}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>

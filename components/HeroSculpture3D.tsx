@@ -59,7 +59,12 @@ function detectSoftwareWebGL(): boolean {
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const rendererString = String(gl.getParameter(param));
     gl.getExtension('WEBGL_lose_context')?.loseContext();
+    const isLowCore =
+      typeof navigator !== 'undefined' &&
+      typeof navigator.hardwareConcurrency === 'number' &&
+      navigator.hardwareConcurrency <= 4;
     cachedSoftwareGl =
+      isLowCore ||
       /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(
         rendererString
       );
@@ -1261,7 +1266,7 @@ export default function HeroSculpture3D() {
       {mounted && !contextLost ? (
         <CanvasErrorBoundary fallback={<TransparentFallback />}>
           <Canvas
-            dpr={isSoftwareGl ? 1 : [1, 2]}
+            dpr={isSoftwareGl ? 1 : [1, 1.5]}
             shadows={!isSoftwareGl}
             frameloop={
               isSoftwareGl ? 'demand' : isLoopActive ? 'always' : 'demand'

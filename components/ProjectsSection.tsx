@@ -5,7 +5,12 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, ExternalLink, Lock, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '@/lib/site-data';
-import RepairHubsPreview from '@/components/RepairHubsPreview';
+import dynamic from 'next/dynamic';
+
+const RepairHubsPreview = dynamic(
+  () => import('@/components/RepairHubsPreview'),
+  { ssr: true }
+);
 
 const FILTER_OPTIONS = [
   'All',
@@ -125,7 +130,7 @@ export default function ProjectsSection({
                         <span className="h-2 w-2 rounded-full bg-[#E5E7EB]" />
                       </div>
                       <span className="flex items-center gap-1.5 truncate text-[11px] font-medium text-[#64748B]">
-                        <Lock className="h-3 w-3 text-[#94A3B8]" />
+                        <Lock className="h-3 w-3 text-[#64748B]" aria-hidden="true" />
                         {project.domain ?? 'RepairHubs-Pro · Internal SaaS'}
                       </span>
                       <span className="w-8" aria-hidden="true" />
@@ -146,6 +151,8 @@ export default function ProjectsSection({
                           src={project.image}
                           alt={project.imageAlt}
                           fill
+                          loading="lazy"
+                          decoding="async"
                           sizes="(max-width: 1024px) 100vw, 56vw"
                           referrerPolicy="no-referrer"
                           className={`object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${

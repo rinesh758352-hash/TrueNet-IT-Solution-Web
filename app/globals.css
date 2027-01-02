@@ -116,12 +116,10 @@
 .truenet-card-float-layer {
   animation: truenet-card-float var(--float-duration, 6.8s) ease-in-out var(--float-delay, 0s) infinite;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
 .truenet-card-float-layer[data-float-paused="true"] {
   animation-play-state: paused;
-  will-change: auto;
 }
 
 /* Soft ambient electric-blue bloom following the cursor across the card surface */

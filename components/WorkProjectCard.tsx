@@ -20,8 +20,16 @@ import {
   isSafeHttpOrRelativeUrl,
   type WorkProject,
 } from '@/lib/our-work-data';
-import RepairHubsPreview from '@/components/RepairHubsPreview';
-import OkBakeryLivePreview from '@/components/OkBakeryLivePreview';
+import dynamic from 'next/dynamic';
+
+const RepairHubsPreview = dynamic(
+  () => import('@/components/RepairHubsPreview'),
+  { ssr: true }
+);
+const OkBakeryLivePreview = dynamic(
+  () => import('@/components/OkBakeryLivePreview'),
+  { ssr: false }
+);
 
 type WorkProjectCardProps = {
   project: WorkProject;
@@ -554,7 +562,7 @@ function WorkProjectCardComponent({
                 style={{ '--depth-strength': '0.55' } as React.CSSProperties}
                 className="truenet-card-depth-item relative z-10 mb-2.5 flex items-center justify-between gap-3 sm:mb-3"
               >
-                <span className="font-display text-xl font-light tracking-[-0.04em] tabular-nums text-[#94A3B8] transition-colors duration-300 group-hover:text-[#2563EB]/85 sm:text-2xl">
+                <span className="font-display text-xl font-light tracking-[-0.04em] tabular-nums text-[#64748B] transition-colors duration-300 group-hover:text-[#2563EB] sm:text-2xl">
                   {project.number}
                 </span>
 
@@ -595,9 +603,9 @@ function WorkProjectCardComponent({
                   {/* Domain Label */}
                   <div className="flex min-w-0 items-center justify-center gap-1.5 truncate text-[11px] font-medium text-[#64748B] sm:text-xs">
                     {isInternal ? (
-                      <Layers className="h-3 w-3 shrink-0 text-[#2563EB]" />
+                      <Layers className="h-3 w-3 shrink-0 text-[#2563EB]" aria-hidden="true" />
                     ) : (
-                      <Lock className="h-3 w-3 shrink-0 text-[#94A3B8]" />
+                      <Lock className="h-3 w-3 shrink-0 text-[#64748B]" aria-hidden="true" />
                     )}
                     <span className="truncate">
                       {isInternal ? 'RepairHubs-Pro · Internal App' : project.domain}
@@ -680,7 +688,8 @@ function WorkProjectCardComponent({
                           width={project.previewWidth ?? 1000}
                           height={project.previewHeight ?? 3600}
                           sizes="(max-width: 768px) 100vw, 768px"
-                          priority={index < 2}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="block h-auto w-full select-none"
                         />
@@ -757,6 +766,8 @@ function WorkProjectCardComponent({
                           width={project.previewWidth ?? 1000}
                           height={project.previewHeight ?? 3600}
                           sizes="(max-width: 768px) 100vw, 768px"
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="block h-auto w-full"
                         />

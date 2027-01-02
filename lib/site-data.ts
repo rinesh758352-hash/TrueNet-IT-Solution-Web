@@ -443,5 +443,6 @@ export function buildWhatsAppUrl(params: {
     lines.push('I would like to discuss a digital project for my business.');
   }
 
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const cleanNumber = SITE_CONFIG.whatsappNumber.replace(/\D/g, '');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

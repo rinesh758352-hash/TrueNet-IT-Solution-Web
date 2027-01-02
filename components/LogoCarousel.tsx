@@ -96,11 +96,13 @@ function LogoTrack({ duplicate = false }: { duplicate?: boolean }) {
           >
             <Image
               src={item.image}
-              alt={item.name}
+              alt={duplicate ? '' : item.name}
               width={item.width}
               height={item.height}
+              sizes="112px"
+              loading={duplicate ? 'lazy' : 'eager'}
+              decoding="async"
               className={item.imgClassName}
-              priority={!duplicate && idx < CLIENT_LOGOS.length}
               referrerPolicy="no-referrer"
             />
           </div>
