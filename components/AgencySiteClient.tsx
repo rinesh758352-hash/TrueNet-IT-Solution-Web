@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { MotionConfig } from 'motion/react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import { LanguageProvider } from '@/components/LanguageProvider';
 
 // Dynamically code-split below-the-fold sections while keeping full SSR HTML for SEO
 const ServicesSection = dynamic(() => import('@/components/ServicesSection'), {
@@ -117,33 +118,35 @@ export default function AgencySiteClient({
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#111827]">
-        <MemoNavbar />
-        <main>
-          <MemoHeroSection />
-          {logoCarousel}
-          <MemoServicesSection
-            onSelectServiceForInquiry={handleSelectServiceForInquiry}
-          />
-          <MemoProjectsSection
-            onSelectProjectInquiry={handleSelectProjectInquiry}
-          />
-          <OurWorkSection onRequestDemo={handleSelectProjectInquiry} />
-          <MemoComparisonSection />
-          <MemoAboutSection />
-          <MemoProcessSection />
-          <MemoIndustriesSection />
-          <MemoTestimonialsSection />
-          <ContactSection
-            values={formValues}
-            resetSignal={resetSignal}
-            onFieldChange={handleFieldChange}
-            onResetForm={handleResetForm}
-          />
-        </main>
-        {footer}
-      </div>
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-white text-[#111827]">
+          <MemoNavbar />
+          <main>
+            <MemoHeroSection />
+            {logoCarousel}
+            <MemoServicesSection
+              onSelectServiceForInquiry={handleSelectServiceForInquiry}
+            />
+            <MemoProjectsSection
+              onSelectProjectInquiry={handleSelectProjectInquiry}
+            />
+            <OurWorkSection onRequestDemo={handleSelectProjectInquiry} />
+            <MemoComparisonSection />
+            <MemoAboutSection />
+            <MemoProcessSection />
+            <MemoIndustriesSection />
+            <MemoTestimonialsSection />
+            <ContactSection
+              values={formValues}
+              resetSignal={resetSignal}
+              onFieldChange={handleFieldChange}
+              onResetForm={handleResetForm}
+            />
+          </main>
+          {footer}
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

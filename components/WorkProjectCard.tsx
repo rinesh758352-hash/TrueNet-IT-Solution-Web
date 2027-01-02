@@ -21,6 +21,7 @@ import {
   type WorkProject,
 } from '@/lib/our-work-data';
 import dynamic from 'next/dynamic';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const RepairHubsPreview = dynamic(
   () => import('@/components/RepairHubsPreview'),
@@ -54,6 +55,7 @@ function PreviewPoster({
   mode: 'ready' | 'blocked-http' | 'timeout';
   onRetry?: () => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F5F7FA] via-white to-[#DBEAFE]/35 p-4 sm:p-6">
       {/* Minimal wireframe silhouette suggesting real layout without fake screenshots */}
@@ -99,7 +101,7 @@ function PreviewPoster({
               rel="noopener noreferrer"
               className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-full liquid-glass-btn-primary px-4 py-2 text-xs font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 sm:px-5"
             >
-              View Live Website
+              {t.ourWork.viewLive}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </>
@@ -118,7 +120,7 @@ function PreviewPoster({
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full liquid-glass-btn-primary px-4 py-2 text-xs font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 sm:px-5"
               >
-                View Live Website
+                {t.ourWork.viewLive}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               {onRetry && (
@@ -159,6 +161,7 @@ function WorkProjectCardComponent({
   registerCardRef,
   onHoverCard,
 }: WorkProjectCardProps) {
+  const { t } = useLanguage();
   const cardRef = useRef<HTMLElement>(null);
   const tiltLayerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -887,7 +890,7 @@ function WorkProjectCardComponent({
                       onClick={() => onRequestDemo?.(project.title)}
                       className="group/link inline-flex min-h-[36px] items-center gap-1.5 border-b border-[#111827] pb-0.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 sm:text-sm"
                     >
-                      Request Product Walkthrough
+                      {t.ourWork.requestWalkthrough}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </button>
                   ) : (
@@ -897,7 +900,7 @@ function WorkProjectCardComponent({
                       rel="noopener noreferrer"
                       className="group/link inline-flex min-h-[36px] items-center gap-1.5 border-b border-[#111827] pb-0.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 sm:text-sm"
                     >
-                      View Live Website
+                      {t.ourWork.viewLive}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </a>
                   )}

@@ -12,6 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const ICON_MAP = {
   globe: Globe,
@@ -27,7 +28,11 @@ type ServicesSectionProps = {
 export default function ServicesSection({
   onSelectServiceForInquiry,
 }: ServicesSectionProps) {
+  const { t } = useLanguage();
   const [activeService, setActiveService] = useState<ServiceItem | null>(null);
+  const activeLocalized = activeService
+    ? t.services.items[activeService.id as keyof typeof t.services.items]
+    : null;
 
   useEffect(() => {
     if (!activeService) return;
@@ -47,14 +52,13 @@ export default function ServicesSection({
         {/* Centered Section Header */}
         <div className="mx-auto max-w-2xl border-b border-[#E5E7EB] pb-10 text-center">
           <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-            01. Services
+            {t.services.eyebrow}
           </p>
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
-            Capabilities Built for Digital Growth.
+            {t.services.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#475569]">
-            Four core verticals working together—from websites, mobile apps, and
-            custom software to performance-driven marketing and branding.
+            {t.services.subtitle}
           </p>
         </div>
 
@@ -62,6 +66,9 @@ export default function ServicesSection({
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-7">
           {SERVICES.map((service, idx) => {
             const IconComponent = ICON_MAP[service.iconKey];
+            const localized =
+              t.services.items[service.id as keyof typeof t.services.items] ??
+              service;
             return (
               <motion.button
                 key={service.id}
@@ -88,10 +95,10 @@ export default function ServicesSection({
                   </div>
 
                   <h3 className="mt-7 font-display text-xl font-semibold tracking-[-0.02em] text-[#111827] sm:text-2xl">
-                    {service.title}
+                    {localized.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-[1.68] text-[#64748B] sm:text-[15px]">
-                    {service.summary}
+                    {localized.summary}
                   </p>
 
                   {/* 6 included sub-services */}
@@ -113,7 +120,7 @@ export default function ServicesSection({
 
                 <div className="mt-8 flex items-center justify-between border-t border-[#F5F7FA] pt-5">
                   <span className="text-xs font-medium text-[#64748B] transition-colors group-hover:text-[#111827]">
-                    Explore details &amp; request
+                    {t.services.exploreCta}
                   </span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] text-[#111827] transition-all duration-200 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -157,22 +164,22 @@ export default function ServicesSection({
               </button>
 
               <p className="font-mono text-xs tabular-nums text-[#2563EB]">
-                Service {activeService.index}
+                {t.services.modalLabel} {activeService.index}
               </p>
               <h3
                 id="service-modal-title"
                 className="mt-2 pr-12 font-display text-2xl font-bold tracking-[-0.025em] text-[#111827] sm:text-3xl"
               >
-                {activeService.title}
+                {activeLocalized?.title ?? activeService.title}
               </h3>
 
               <p className="mt-4 text-sm leading-[1.7] text-[#64748B] sm:text-[15px]">
-                {activeService.description}
+                {activeLocalized?.description ?? activeService.description}
               </p>
 
               <div className="mt-7 border-t border-[#E5E7EB] pt-6">
                 <p className="text-xs font-semibold text-[#111827]">
-                  Typical Deliverables
+                  {t.services.modalDeliverables}
                 </p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {activeService.deliverables.map((item) => (
@@ -188,7 +195,8 @@ export default function ServicesSection({
               </div>
 
               <p className="mt-6 text-xs text-[#64748B]">
-                Well suited for: {activeService.idealFor}
+                {t.services.modalIdealFor}{' '}
+                {activeLocalized?.idealFor ?? activeService.idealFor}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -201,14 +209,14 @@ export default function ServicesSection({
                   }}
                   className="inline-flex min-h-[46px] items-center justify-center rounded-full liquid-glass-btn-primary px-6 py-2.5 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
                 >
-                  Request This Service
+                  {t.services.modalRequestCta}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveService(null)}
                   className="inline-flex min-h-[46px] items-center justify-center rounded-full liquid-glass-btn-secondary px-6 py-2.5 text-sm font-medium text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
-                  Close
+                  {t.services.modalClose}
                 </button>
               </div>
             </motion.div>

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ClientsEyebrowText } from '@/components/LocalizedText';
 
 type ClientLogoItem = {
   id: string;
@@ -146,7 +147,7 @@ export default function LogoCarousel() {
           className="h-px w-10 bg-gradient-to-r from-transparent to-[#CBD5E1] sm:w-16"
         />
         <p className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#64748B] uppercase">
-          Trusted by Growing Brands
+          <ClientsEyebrowText />
         </p>
         <span
           aria-hidden="true"

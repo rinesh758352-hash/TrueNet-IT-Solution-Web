@@ -6,6 +6,7 @@ import HeroSculptureFallback from './HeroSculptureFallback';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const HeroSculpture3D = dynamic(() => import('./HeroSculpture3D'), {
   ssr: false,
@@ -13,6 +14,7 @@ const HeroSculpture3D = dynamic(() => import('./HeroSculpture3D'), {
 });
 
 export default function HeroSection() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [enable3D, setEnable3D] = useState(false);
 
@@ -96,7 +98,7 @@ export default function HeroSection() {
             >
               <span className="text-[#2563EB]">{SITE_CONFIG.tagline}</span>
               <span aria-hidden="true">·</span>
-              <span>Digital Agency &amp; Technology</span>
+              <span>{t.hero.eyebrowSuffix}</span>
             </motion.p>
 
             <h1 className="font-display text-[clamp(2.35rem,6.3vw,5.35rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[#111827]">
@@ -147,8 +149,7 @@ export default function HeroSection() {
               transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               className="mt-7 max-w-xl text-base leading-[1.7] text-[#64748B] sm:text-lg"
             >
-              From powerful websites to performance-driven marketing, we help
-              ambitious businesses grow in the digital world.
+              {t.hero.subtitle}
             </motion.p>
 
             <motion.div
@@ -161,7 +162,7 @@ export default function HeroSection() {
                 href="#contact"
                 className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full liquid-glass-btn-primary px-7 py-3.5 text-sm font-medium text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
               >
-                Start a Project
+                {t.hero.primaryCta}
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
 
@@ -169,7 +170,7 @@ export default function HeroSection() {
                 href="#our-work"
                 className="group inline-flex min-h-[48px] items-center gap-2 rounded-full liquid-glass-btn-secondary px-7 py-3.5 text-sm font-medium text-[#111827] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
               >
-                Explore Our Work
+                {t.hero.secondaryCta}
                 <ArrowDownRight className="h-4 w-4 text-[#64748B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[#2563EB]" />
               </a>
             </motion.div>

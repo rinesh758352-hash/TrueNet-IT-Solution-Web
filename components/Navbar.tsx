@@ -7,16 +7,19 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
+import LanguageToggle from '@/components/LanguageToggle';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'Our Work', href: '#our-work' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-];
+  { key: 'home', href: '#home' },
+  { key: 'services', href: '#services' },
+  { key: 'ourWork', href: '#our-work' },
+  { key: 'about', href: '#about' },
+  { key: 'contact', href: '#contact' },
+] as const;
 
 export default function Navbar() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
@@ -145,7 +148,7 @@ export default function Navbar() {
                     : 'text-[#64748B] hover:text-[#111827]'
                 }`}
               >
-                {link.label}
+                {t.nav[link.key]}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#2563EB] origin-left transition-transform duration-200 ${
@@ -159,18 +162,22 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action button */}
+        {/* Zone 3: Language switcher & primary action button */}
         <div className="flex items-center gap-3 shrink-0">
+          <div className="hidden lg:block">
+            <LanguageToggle compact />
+          </div>
+
           <a
             href={resolveHref('#contact')}
             className="hidden md:inline-flex items-center justify-center rounded-full liquid-glass-btn-primary px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
           >
-            Get Started
+            {t.nav.cta}
           </a>
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -201,15 +208,21 @@ export default function Navbar() {
                   onClick={handleNavClick}
                   className="flex min-h-[44px] items-center border-b border-[#F5F7FA] text-base font-medium text-[#111827] transition-colors hover:text-[#2563EB]"
                 >
-                  {link.label}
+                  {t.nav[link.key]}
                 </a>
               ))}
+              <div className="flex items-center justify-between pt-4 pb-1">
+                <span className="text-xs font-medium text-[#64748B]">
+                  {t.nav.langLabel}
+                </span>
+                <LanguageToggle />
+              </div>
               <a
                 href={resolveHref('#contact')}
                 onClick={handleNavClick}
                 className="mt-4 inline-flex min-h-[48px] items-center justify-center rounded-full liquid-glass-btn-primary px-6 py-3 text-sm font-medium text-white"
               >
-                Get Started
+                {t.nav.cta}
               </a>
             </div>
           </motion.nav>

@@ -10,6 +10,7 @@ import {
   Store,
 } from 'lucide-react';
 import { INDUSTRIES } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const ICON_MAP = {
   heartPulse: HeartPulse,
@@ -21,26 +22,27 @@ const ICON_MAP = {
 };
 
 export default function IndustriesSection() {
+  const { t } = useLanguage();
   return (
     <section id="industries" className="bg-[#F5F7FA] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Centered Section Header */}
         <div className="mx-auto max-w-2xl border-b border-[#E5E7EB] pb-10 text-center">
           <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-            06. Industries We Serve
+            {t.industries.eyebrow}
           </p>
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
-            Digital Expertise Across Real-World Sectors.
+            {t.industries.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#475569]">
-            We tailor user journeys, design tone, and marketing channels to
-            the way customers actually research and buy inside each industry.
+            {t.industries.subtitle}
           </p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {INDUSTRIES.map((industry, idx) => {
             const IconComponent = ICON_MAP[industry.iconKey];
+            const tIndustry = t.industries.items[idx] ?? industry;
             return (
               <motion.div
                 key={industry.title}
@@ -58,10 +60,10 @@ export default function IndustriesSection() {
                   <IconComponent className="h-5 w-5" strokeWidth={1.8} />
                 </div>
                 <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-[#111827]">
-                  {industry.title}
+                  {tIndustry.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-[1.68] text-[#64748B]">
-                  {industry.description}
+                  {tIndustry.description}
                 </p>
               </motion.div>
             );

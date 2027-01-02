@@ -3,10 +3,13 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROCESS_STEPS } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export default function ProcessSection() {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const currentStep = PROCESS_STEPS[activeIndex];
+  const tCurrent = t.process.steps[activeIndex] ?? currentStep;
 
   return (
     <section id="process" className="bg-white py-24 lg:py-32">
@@ -14,14 +17,13 @@ export default function ProcessSection() {
         {/* Centered Section Header */}
         <div className="mx-auto max-w-2xl border-b border-[#E5E7EB] pb-10 text-center">
           <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-            05. Our Process
+            {t.process.eyebrow}
           </p>
           <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
-            Four Clear Steps from Brief to Launch.
+            {t.process.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
-            A structured, collaborative workflow designed to keep strategy
-            sharp, milestones predictable, and every stakeholder aligned.
+            {t.process.subtitle}
           </p>
         </div>
 
@@ -40,6 +42,7 @@ export default function ProcessSection() {
           >
             {PROCESS_STEPS.map((item, idx) => {
               const isActive = activeIndex === idx;
+              const tStep = t.process.steps[idx] ?? item;
               return (
                 <button
                   key={item.step}
@@ -71,11 +74,11 @@ export default function ProcessSection() {
                         : 'text-[#111827]/75 group-hover:text-[#111827]'
                     }`}
                   >
-                    {item.title}
+                    {tStep.title}
                   </h3>
 
                   <p className="mt-2.5 text-sm leading-[1.65] text-[#64748B]">
-                    {item.summary}
+                    {tStep.summary}
                   </p>
 
                   {/* Active bottom underline marker on desktop */}
@@ -104,18 +107,18 @@ export default function ProcessSection() {
             >
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs tabular-nums text-[#2563EB]">
-                  Step {currentStep.step} — {currentStep.title}
+                  {t.process.stepPrefix} {currentStep.step} — {tCurrent.title}
                 </p>
                 <p className="mt-3 text-base leading-[1.7] text-[#111827] sm:text-lg">
-                  {currentStep.details}
+                  {tCurrent.details}
                 </p>
               </div>
               <div className="border-t border-[#E5E7EB] pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
                 <p className="text-xs font-semibold text-[#475569]">
-                  Key Outputs
+                  {t.process.outputsTitle}
                 </p>
                 <ul className="mt-3 space-y-2.5">
-                  {currentStep.outputs.map((output) => (
+                  {tCurrent.outputs.map((output) => (
                     <li
                       key={output}
                       className="flex items-center gap-3 text-sm font-medium text-[#111827]"

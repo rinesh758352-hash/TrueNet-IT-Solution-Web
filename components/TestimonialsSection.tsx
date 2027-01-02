@@ -3,23 +3,23 @@
 import { motion } from 'motion/react';
 import { ArrowRight, MessageSquareQuote } from 'lucide-react';
 import { TESTIMONIAL_SLOTS } from '@/lib/site-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export default function TestimonialsSection() {
+  const { t } = useLanguage();
   return (
     <section id="testimonials" className="bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 border-b border-[#E5E7EB] pb-10 text-center">
           <div>
             <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-              07. Client Feedback
+              {t.testimonials.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
-              Space Reserved for Real Voices.
+              {t.testimonials.heading}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
-              We publish only authentic, verified reviews from businesses we
-              have worked with—never placeholder endorsements. Verified client
-              feedback will appear here as engagements conclude.
+              {t.testimonials.subtitle}
             </p>
           </div>
 
@@ -27,7 +27,7 @@ export default function TestimonialsSection() {
             href="#contact"
             className="group inline-flex min-h-[44px] w-fit items-center gap-2 text-sm font-medium text-[#2563EB] whitespace-nowrap shrink-0 transition-colors hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 rounded-sm"
           >
-            Worked with us? Share feedback
+            {t.testimonials.cta}
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
         </div>
@@ -58,7 +58,7 @@ export default function TestimonialsSection() {
                 </div>
 
                 <p className="mt-6 text-sm leading-[1.7] text-[#475569]">
-                  {slot.prompt}
+                  {t.testimonials.prompt}
                 </p>
               </div>
 
@@ -67,7 +67,7 @@ export default function TestimonialsSection() {
                   {slot.projectTag}
                 </p>
                 <p className="mt-0.5 text-xs text-[#475569]">
-                  Client review pending publication
+                  {t.testimonials.pendingText}
                 </p>
               </div>
             </motion.div>

@@ -22,6 +22,7 @@ import {
   type WorkProject,
 } from '@/lib/our-work-data';
 import dynamic from 'next/dynamic';
+import { useLanguage } from '@/components/LanguageProvider';
 import WorkProjectCard from '@/components/WorkProjectCard';
 import PortfolioGalleryCard from '@/components/PortfolioGalleryCard';
 
@@ -61,6 +62,7 @@ function EmptyCategoryPanel({
   title: string;
   description: string;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="mx-auto max-w-xl rounded-[24px] border border-dashed border-[#CBD5E1] bg-white px-6 py-12 text-center sm:px-10">
       <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#DBEAFE] bg-white text-[#2563EB] shadow-sm">
@@ -77,7 +79,7 @@ function EmptyCategoryPanel({
           href="#contact"
           className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full liquid-glass-btn-primary px-5 py-2 text-xs font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
         >
-          Request Sample Work
+          {t.ourWork.sampleCta}
           <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </div>
@@ -86,6 +88,7 @@ function EmptyCategoryPanel({
 }
 
 function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
+  const { t } = useLanguage();
   const [allProjects, setAllProjects] = useState<WorkProject[]>(
     DEFAULT_PORTFOLIO_PROJECTS
   );
@@ -272,23 +275,22 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
           className="mx-auto max-w-3xl text-center"
         >
           <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-            03. Our Work · {publishedProjects.length} Published Projects
+            {t.ourWork.eyebrowPrefix} · {publishedProjects.length}{' '}
+            {t.ourWork.publishedSuffix}
           </p>
 
           <h2
             id="our-work-heading"
             className="font-display text-[clamp(2.25rem,4.6vw,3.65rem)] font-bold leading-[1.04] tracking-[-0.036em] text-[#111827]"
           >
-            Our Work
+            {t.ourWork.headingMain}
             <span className="mt-2.5 block text-[clamp(1.25rem,2.4vw,1.95rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[#475569]">
-              Turning Ideas Into Powerful Digital Experiences.
+              {t.ourWork.headingSub}
             </span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.7] text-[#475569] sm:text-base">
-            From stunning websites and engaging reels to creative branding and
-            digital marketing campaigns, explore the work we create to help
-            businesses grow.
+            {t.ourWork.subtitle}
           </p>
         </motion.div>
 
@@ -425,10 +427,10 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
                       {activeCategory === 'all' && (
                         <div className="mx-auto mb-8 max-w-xl text-center">
                           <p className="font-mono text-xs text-[#2563EB]">
-                            Reels &amp; Video Editing
+                            {t.ourWork.videoHeadingEyebrow}
                           </p>
                           <h3 className="mt-1 font-display text-2xl font-bold tracking-[-0.025em] text-[#111827]">
-                            Vertical Video Showcase
+                            {t.ourWork.videoHeading}
                           </h3>
                         </div>
                       )}
@@ -452,10 +454,10 @@ function OurWorkSectionComponent({ onRequestDemo }: OurWorkSectionProps) {
                       {activeCategory === 'all' && (
                         <div className="mx-auto mb-8 max-w-xl text-center">
                           <p className="font-mono text-xs text-[#2563EB]">
-                            Creative Gallery
+                            {t.ourWork.imageHeadingEyebrow}
                           </p>
                           <h3 className="mt-1 font-display text-2xl font-bold tracking-[-0.025em] text-[#111827]">
-                            Branding, Creatives &amp; Campaigns
+                            {t.ourWork.imageHeading}
                           </h3>
                         </div>
                       )}

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, ExternalLink, Lock, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '@/lib/site-data';
 import dynamic from 'next/dynamic';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const RepairHubsPreview = dynamic(
   () => import('@/components/RepairHubsPreview'),
@@ -28,6 +29,7 @@ type ProjectsSectionProps = {
 export default function ProjectsSection({
   onSelectProjectInquiry,
 }: ProjectsSectionProps) {
+  const { t } = useLanguage();
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('All');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
@@ -52,14 +54,13 @@ export default function ProjectsSection({
         <div className="flex flex-col items-center gap-7 border-b border-[#E5E7EB] pb-10 text-center">
           <div className="mx-auto max-w-2xl">
             <p className="mb-3 font-mono text-xs tabular-nums text-[#2563EB]">
-              02. Featured Work
+              {t.projects.eyebrow}
             </p>
             <h2 className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#111827]">
-              Selected Client Case Studies.
+              {t.projects.heading}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
-              A curated selection of real e-commerce, marketplace, booking, and
-              custom SaaS projects built for growing businesses.
+              {t.projects.subtitle}
             </p>
           </div>
 
@@ -195,7 +196,7 @@ export default function ProjectsSection({
                         onClick={() => setActiveProject(project)}
                         className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-sm text-sm font-medium text-[#111827] transition-colors hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4"
                       >
-                        Explore Case Study
+                        {t.projects.exploreCta}
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] transition-all duration-200 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                           <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
@@ -208,7 +209,7 @@ export default function ProjectsSection({
                           rel="noopener noreferrer"
                           className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full liquid-glass-btn-secondary px-4 py-1.5 text-xs font-medium text-[#111827] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                         >
-                          Visit Live Site
+                          {t.projects.liveCta}
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       )}
@@ -294,7 +295,7 @@ export default function ProjectsSection({
                 <div className="mt-7 grid gap-6 border-t border-[#E5E7EB] pt-6 sm:grid-cols-2">
                   <div>
                     <p className="text-xs font-semibold text-[#111827]">
-                      Scope of Work
+                      {t.projects.scopeTitle}
                     </p>
                     <ul className="mt-3 space-y-2.5">
                       {activeProject.scope.map((item) => (
@@ -311,7 +312,7 @@ export default function ProjectsSection({
 
                   <div>
                     <p className="text-xs font-semibold text-[#111827]">
-                      Creative Approach
+                      {t.projects.approachTitle}
                     </p>
                     <p className="mt-3 text-sm leading-[1.68] text-[#64748B]">
                       {activeProject.approach}
@@ -329,7 +330,7 @@ export default function ProjectsSection({
                     }}
                     className="inline-flex min-h-[46px] items-center justify-center rounded-full liquid-glass-btn-primary px-6 py-2.5 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
                   >
-                    Start a Similar Project
+                    {t.projects.startSimilarCta}
                   </button>
                   {activeProject.liveUrl && (
                     <a
@@ -338,7 +339,7 @@ export default function ProjectsSection({
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full liquid-glass-btn-secondary px-5 py-2.5 text-sm font-medium text-[#111827] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                     >
-                      Visit Live Site
+                      {t.projects.liveCta}
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}
@@ -347,7 +348,7 @@ export default function ProjectsSection({
                     onClick={() => setActiveProject(null)}
                     className="inline-flex min-h-[46px] items-center justify-center rounded-full liquid-glass-btn-secondary px-6 py-2.5 text-sm font-medium text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                   >
-                    Close
+                    {t.projects.closeCta}
                   </button>
                 </div>
               </div>

@@ -9,6 +9,7 @@ import {
   isSafeHttpOrRelativeUrl,
   type WorkProject,
 } from '@/lib/our-work-data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 type PortfolioGalleryCardProps = {
   project: WorkProject;
@@ -26,6 +27,7 @@ function PortfolioGalleryCardComponent({
   variant,
   onOpen,
 }: PortfolioGalleryCardProps) {
+  const { t } = useLanguage();
   const cardRef = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const surfaceRef = useRef<HTMLButtonElement>(null);
@@ -315,12 +317,12 @@ function PortfolioGalleryCardComponent({
                 {variant === 'video' ? (
                   <>
                     <Play className="h-3 w-3" />
-                    Watch Reel
+                    {t.ourWork.watchReel}
                   </>
                 ) : (
                   <>
                     <Eye className="h-3.5 w-3.5" />
-                    View Creative
+                    {t.ourWork.viewCreative}
                   </>
                 )}
               </span>

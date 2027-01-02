@@ -13,6 +13,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/lib/site-data';
+import { FooterText } from '@/components/LocalizedText';
 
 const SOCIAL_ICON_MAP = {
   instagram: Instagram,
@@ -127,15 +128,13 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-[1.7] text-[#64748B]">
-              Modern websites, custom apps, business software, and
-              performance-driven marketing built to help ambitious brands scale
-              with clarity.
+              <FooterText k="bio" />
             </p>
 
             {/* Social Media */}
             <div className="mt-6">
               <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#64748B] uppercase">
-                Social Media
+                <FooterText k="socialHeading" />
               </p>
               <div className="mt-3 flex flex-wrap gap-2.5">
                 {SITE_CONFIG.socialLinks.map((social) => {
@@ -161,7 +160,7 @@ export default function Footer() {
           {/* Explore (Separate 2-Column Block) */}
           <div className="lg:col-span-4">
             <h3 className="font-display text-sm font-semibold tracking-[-0.01em] text-[#111827]">
-              Explore
+              <FooterText k="exploreHeading" />
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5">
               <ul className="space-y-2.5 text-sm text-[#64748B]">
@@ -194,7 +193,7 @@ export default function Footer() {
           {/* Contact Details Column */}
           <div className="lg:col-span-4">
             <h3 className="font-display text-sm font-semibold tracking-[-0.01em] text-[#111827]">
-              Get in Touch
+              <FooterText k="contactHeading" />
             </h3>
             <div className="mt-4 space-y-3 rounded-2xl border border-[#E5E7EB]/90 bg-white/90 p-5 shadow-[0_8px_28px_-18px_rgba(17,24,39,0.12)]">
               <a
@@ -224,7 +223,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
                 >
-                  Start a Conversation on WhatsApp
+                  <FooterText k="whatsappBtn" />
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -237,17 +236,17 @@ export default function Footer() {
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#2563EB] uppercase">
-                Services
+                <FooterText k="servicesEyebrow" />
               </p>
               <h3 className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-[#111827]">
-                End-to-End Digital Capabilities
+                <FooterText k="servicesHeading" />
               </h3>
             </div>
             <Link
               href="/#services"
               className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] transition-colors hover:text-[#2563EB]"
             >
-              View all capabilities
+              <FooterText k="viewAllServices" />
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -291,19 +290,19 @@ export default function Footer() {
               href="/privacy-policy"
               className="transition-colors hover:text-[#111827]"
             >
-              Privacy Policy
+              <FooterText k="privacy" />
             </Link>
             <Link
               href="/terms-and-conditions"
               className="transition-colors hover:text-[#111827]"
             >
-              Terms &amp; Conditions
+              <FooterText k="terms" />
             </Link>
             <a
               href="/sitemap.xml"
               className="transition-colors hover:text-[#111827]"
             >
-              Sitemap
+              <FooterText k="sitemap" />
             </a>
           </div>
         </div>
