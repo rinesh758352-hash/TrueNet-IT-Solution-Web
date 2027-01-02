@@ -70,7 +70,7 @@ export default function AgencySiteClient() {
   const handleSelectProjectInquiry = useCallback((projectTitle: string) => {
     setFormValues((prev) => ({
       ...prev,
-      service: 'Website Design & Development',
+      service: 'Website Development',
       details: `I would like to discuss a project inspired by ${projectTitle}.`,
     }));
     setResetSignal((count) => count + 1);

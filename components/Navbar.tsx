@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-data';
@@ -14,9 +17,13 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('#home');
+
+  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
 
   useEffect(() => {
     let rafId = 0;
@@ -30,6 +37,13 @@ export default function Navbar() {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+
+    if (!isHome) {
+      return () => {
+        window.removeEventListener('scroll', handleScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
+      };
+    }
 
     const sectionToNav: Record<string, string> = {
       home: '#home',
@@ -75,7 +89,7 @@ export default function Navbar() {
       if (rafId) window.cancelAnimationFrame(rafId);
       observer?.disconnect();
     };
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -96,26 +110,35 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:h-[72px] lg:px-10">
-        {/* Zone 1: Clean single-line brand wordmark */}
-        <a
-          href="#home"
+        {/* Zone 1: Clean single-line brand logo + wordmark */}
+        <Link
+          href={isHome ? '#home' : '/'}
           onClick={handleNavClick}
-          className="whitespace-nowrap shrink-0 font-display text-lg font-bold tracking-tight text-[#111827] transition-colors hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 rounded-sm"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 font-display text-lg font-bold tracking-tight text-[#111827] transition-colors hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 rounded-lg"
         >
-          {SITE_CONFIG.name}
-        </a>
+          <Image
+            src="/images/truenet-logo-badge.png"
+            alt={`${SITE_CONFIG.name} logo`}
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 shrink-0 rounded-xl shadow-[0_4px_12px_-4px_rgba(15,23,42,0.35)]"
+            referrerPolicy="no-referrer"
+          />
+          <span>{SITE_CONFIG.name}</span>
+        </Link>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
+        {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#64748B]"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = activeHref === link.href;
+            const isActive = isHome && activeHref === link.href;
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={resolveHref(link.href)}
                 className={`group relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-4 rounded-sm ${
                   isActive
                     ? 'text-[#111827]'
@@ -139,7 +162,7 @@ export default function Navbar() {
         {/* Zone 3: Single primary action button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
+            href={resolveHref('#contact')}
             className="hidden md:inline-flex items-center justify-center rounded-full liquid-glass-btn-primary px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
           >
             Get Started
@@ -174,7 +197,7 @@ export default function Navbar() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   onClick={handleNavClick}
                   className="flex min-h-[44px] items-center border-b border-[#F5F7FA] text-base font-medium text-[#111827] transition-colors hover:text-[#2563EB]"
                 >
@@ -182,7 +205,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={resolveHref('#contact')}
                 onClick={handleNavClick}
                 className="mt-4 inline-flex min-h-[48px] items-center justify-center rounded-full liquid-glass-btn-primary px-6 py-3 text-sm font-medium text-white"
               >

@@ -8,10 +8,21 @@ export const SITE_CONFIG = {
   whatsappFormatted: '+91 88189 70026',
   whatsappDisplay: 'Chat on WhatsApp',
   socialLinks: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Facebook', href: 'https://facebook.com' },
-    { label: 'X / Twitter', href: 'https://x.com' },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/truenet_it_solution/',
+      iconKey: 'instagram' as const,
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/truenet-it-solution/',
+      iconKey: 'linkedin' as const,
+    },
+    {
+      label: 'Facebook',
+      href: 'https://www.facebook.com/share/1DewZ53rKs/',
+      iconKey: 'facebook' as const,
+    },
   ],
 };
 
@@ -23,123 +34,89 @@ export type ServiceItem = {
   description: string;
   deliverables: string[];
   idealFor: string;
-  iconKey:
-    | 'globe'
-    | 'share2'
-    | 'trendingUp'
-    | 'target'
-    | 'users'
-    | 'sparkles';
+  iconKey: 'globe' | 'smartphone' | 'code2' | 'megaphone';
   spanClass: string;
 };
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'web-design-development',
+    id: 'website-development',
     index: '01',
-    title: 'Website Design & Development',
+    title: 'Website Development',
     summary:
       'Custom, responsive, fast-loading websites engineered around clarity, aesthetics, and conversion.',
     description:
-      'We craft modern business websites, editorial portfolios, and e-commerce storefronts built on clean code and disciplined Swiss grid systems. Every layout adapts seamlessly across desktop, tablet, and mobile devices with clear navigation and intuitive user journeys.',
+      'We craft modern business websites, e-commerce storefronts, custom web platforms, and high-converting landing pages built on clean architecture. Every layout adapts seamlessly across desktop, tablet, and mobile devices with ongoing maintenance support.',
     deliverables: [
-      'Custom UI/UX architecture & responsive design',
-      'Next.js, React & modern frontend development',
-      'SEO-friendly structure & semantic markup',
-      'Contact forms, booking flows & WhatsApp integration',
+      'Business Website',
+      'E-commerce',
+      'Custom Website',
+      'Landing Page',
+      'WordPress',
+      'Website Maintenance',
     ],
     idealFor: 'Growing brands, hospitality venues, retail stores, and service firms',
     iconKey: 'globe',
-    spanClass: 'lg:col-span-7',
-  },
-  {
-    id: 'social-media-management',
-    index: '02',
-    title: 'Social Media Management',
-    summary:
-      'Consistent editorial calendars, cohesive visual storytelling, and active community engagement.',
-    description:
-      'We turn your social channels into trustworthy brand touchpoints. Through structured content planning, refined visual direction, and responsive audience interaction, your business maintains a memorable and cohesive presence across Instagram, Facebook, and LinkedIn.',
-    deliverables: [
-      'Monthly content strategy & posting calendar',
-      'Custom graphic & carousel design systems',
-      'Caption copywriting & hashtag direction',
-      'Channel hygiene & engagement oversight',
-    ],
-    idealFor: 'Consumer brands, cafés, boutiques, and local businesses',
-    iconKey: 'share2',
-    spanClass: 'lg:col-span-5',
-  },
-  {
-    id: 'digital-marketing',
-    index: '03',
-    title: 'Digital Marketing',
-    summary:
-      'Full-funnel digital strategy aligning search visibility, content, and customer retention.',
-    description:
-      'Sustainable growth requires connected channels rather than isolated campaigns. We analyze how your audience discovers, evaluates, and chooses your brand—then coordinate search optimization, content marketing, and conversion refinements to move the business forward.',
-    deliverables: [
-      'Digital channel audit & positioning roadmap',
-      'On-page SEO & local search visibility',
-      'Landing page structure & messaging alignment',
-      'Clear monthly progress reviews',
-    ],
-    idealFor: 'Businesses expanding regional or national online reach',
-    iconKey: 'trendingUp',
-    spanClass: 'lg:col-span-5',
-  },
-  {
-    id: 'google-meta-ads',
-    index: '04',
-    title: 'Google & Meta Advertising',
-    summary:
-      'Targeted paid search and social campaigns structured around clear intent and disciplined creative testing.',
-    description:
-      'We plan, design, launch, and refine Google Search, Display, and Meta (Instagram & Facebook) advertising campaigns. By combining sharp visual creative with structured audience targeting and conversion-ready landing pages, every campaign reaches relevant prospects.',
-    deliverables: [
-      'Campaign architecture & audience segmentation',
-      'Ad creative direction & persuasive copywriting',
-      'Landing page pairing & inquiry tracking setup',
-      'Ongoing budget pacing & optimization reviews',
-    ],
-    idealFor: 'Hospitality, education, healthcare, and e-commerce brands',
-    iconKey: 'target',
-    spanClass: 'lg:col-span-7',
-  },
-  {
-    id: 'lead-generation',
-    index: '05',
-    title: 'Lead Generation',
-    summary:
-      'Focused acquisition systems built to turn website visitors and ad clicks into qualified business inquiries.',
-    description:
-      'Traffic only matters when it opens real conversations. We design focused lead capture flows, high-clarity landing pages, and instant WhatsApp inquiry handoffs so potential customers can reach your team effortlessly from any device.',
-    deliverables: [
-      'Dedicated campaign landing pages',
-      'Frictionless inquiry & quote request forms',
-      'Direct WhatsApp & email inquiry routing',
-      'Lead-quality review & funnel refinement',
-    ],
-    idealFor: 'B2B firms, clinics, tour operators, and property managers',
-    iconKey: 'users',
     spanClass: 'lg:col-span-6',
   },
   {
-    id: 'branding-creative-design',
-    index: '06',
-    title: 'Branding & Creative Design',
+    id: 'app-development',
+    index: '02',
+    title: 'App Development',
     summary:
-      'Timeless visual identities, typography systems, and campaign assets that stand out with restraint.',
+      'Intuitive native and cross-platform mobile applications designed for performance and everyday usability.',
     description:
-      'Strong design builds instant credibility. We help new and evolving businesses articulate a crisp visual identity—from logos, color palettes, and typography guidelines to digital brochures, packaging art direction, and social media design kits.',
+      'From initial UI/UX wireframes to full deployment and maintenance, we design and build smooth Android, iOS, and cross-platform mobile apps tailored to your customers, booking flows, or internal team operations.',
     deliverables: [
-      'Logo mark, color system & typography pairing',
-      'Brand guidelines & usage documentation',
-      'Marketing collateral & presentation decks',
-      'Social templates & campaign visual kits',
+      'Android App',
+      'iOS App',
+      'Cross-Platform App',
+      'Custom Mobile App',
+      'UI/UX Design',
+      'App Maintenance',
     ],
-    idealFor: 'New ventures, artisanal products, and established brands refreshing their look',
-    iconKey: 'sparkles',
+    idealFor: 'Startups, delivery services, booking platforms, and consumer brands',
+    iconKey: 'smartphone',
+    spanClass: 'lg:col-span-6',
+  },
+  {
+    id: 'software-development',
+    index: '03',
+    title: 'Software Development',
+    summary:
+      'Tailored business software, CRM, ERP, and web applications built to streamline daily operations.',
+    description:
+      'Replace scattered spreadsheets and manual registers with reliable custom software. We engineer CRMs, ERPs, billing and inventory systems, and business management dashboards that match how your team actually works.',
+    deliverables: [
+      'Custom Software',
+      'CRM',
+      'ERP',
+      'Billing & Inventory',
+      'Business Management',
+      'Web Applications',
+    ],
+    idealFor: 'Service centers, distributors, showrooms, clinics, and growing enterprises',
+    iconKey: 'code2',
+    spanClass: 'lg:col-span-6',
+  },
+  {
+    id: 'digital-marketing-branding',
+    index: '04',
+    title: 'Digital Marketing & Branding',
+    summary:
+      'Strategic social media, paid advertising, SEO, and content systems built to turn attention into inquiries.',
+    description:
+      'We connect your brand identity directly with measurable growth—combining cohesive social media management, Google & Meta Ads, SEO, creative content production, and direct WhatsApp lead-generation workflows.',
+    deliverables: [
+      'Social Media Management',
+      'Google & Meta Ads',
+      'SEO',
+      'Content Creation',
+      'Lead Generation',
+      'WhatsApp Marketing',
+    ],
+    idealFor: 'Retail brands, hospitality, travel operators, clinics, and local businesses',
+    iconKey: 'megaphone',
     spanClass: 'lg:col-span-6',
   },
 ];

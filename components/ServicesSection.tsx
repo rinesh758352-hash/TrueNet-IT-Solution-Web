@@ -4,12 +4,10 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUpRight,
+  Code2,
   Globe,
-  Share2,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Users,
+  Megaphone,
+  Smartphone,
   X,
   Check,
 } from 'lucide-react';
@@ -17,11 +15,9 @@ import { SERVICES, type ServiceItem } from '@/lib/site-data';
 
 const ICON_MAP = {
   globe: Globe,
-  share2: Share2,
-  trendingUp: TrendingUp,
-  target: Target,
-  users: Users,
-  sparkles: Sparkles,
+  smartphone: Smartphone,
+  code2: Code2,
+  megaphone: Megaphone,
 };
 
 type ServicesSectionProps = {
@@ -57,14 +53,13 @@ export default function ServicesSection({
             Capabilities Built for Digital Growth.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#64748B]">
-            Six focused disciplines designed to work together—from your first
-            visual impression to the campaigns and inquiry flows that drive
-            business forward.
+            Four core verticals working together—from websites, mobile apps, and
+            custom software to performance-driven marketing and branding.
           </p>
         </div>
 
-        {/* Asymmetric Bento Service Grid */}
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+        {/* Clean 2x2 Architectural Service Grid */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-7">
           {SERVICES.map((service, idx) => {
             const IconComponent = ICON_MAP[service.iconKey];
             return (
@@ -76,11 +71,11 @@ export default function ServicesSection({
                 viewport={{ once: true, amount: 'some' }}
                 transition={{
                   duration: 0.45,
-                  delay: Math.min(idx * 0.05, 0.25),
+                  delay: Math.min(idx * 0.06, 0.24),
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => setActiveService(service)}
-                className={`group flex flex-col justify-between rounded-3xl border border-[#E5E7EB] bg-white p-7 text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#2563EB]/35 hover:shadow-[0_20px_48px_-24px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 lg:p-9 ${service.spanClass}`}
+                className="group flex h-full flex-col justify-between rounded-3xl border border-[#E5E7EB] bg-white p-7 text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#2563EB]/35 hover:shadow-[0_20px_48px_-24px_rgba(37,99,235,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 lg:p-9"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -98,11 +93,27 @@ export default function ServicesSection({
                   <p className="mt-3 max-w-xl text-sm leading-[1.68] text-[#64748B] sm:text-[15px]">
                     {service.summary}
                   </p>
+
+                  {/* 6 included sub-services */}
+                  <ul className="mt-6 grid grid-cols-1 gap-x-4 gap-y-2.5 border-t border-[#F1F5F9] pt-5 sm:grid-cols-2">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-2 text-sm text-[#334155]"
+                      >
+                        <Check
+                          className="h-3.5 w-3.5 shrink-0 text-[#2563EB]"
+                          strokeWidth={2.2}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="mt-8 flex items-center justify-between border-t border-[#F5F7FA] pt-5">
                   <span className="text-xs font-medium text-[#64748B] transition-colors group-hover:text-[#111827]">
-                    View deliverables
+                    Explore details &amp; request
                   </span>
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] text-[#111827] transition-all duration-200 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
